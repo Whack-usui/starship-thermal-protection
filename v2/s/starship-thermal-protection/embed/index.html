@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head><script>{
+    const get=window.fetch.bind(window);
+    window.fetch=(url,opts)=>{
+      if(!opts?.method){
+        if(url==='/__comments?slideId=starship-thermal-protection')return Promise.resolve(Response.json({comments:[]}));
+        if(url==='/__design?slideId=starship-thermal-protection')return Promise.resolve(Response.json({design:null,exists:false}));
+      }
+      return get(url,opts);
+    }
+   }</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/starship-thermal-protection/v2/assets/favicon-CiLACtJO.ico" sizes="32x32" />
+    <link rel="icon" href="/starship-thermal-protection/v2/assets/favicon-29jEF2vw.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>open-slide</title>
+    <style>html{background-color:oklch(99% 0 0)}html.dark{background-color:oklch(14.5% 0 0)}html[data-translucent]{background-color:#0000}</style>
+    <script>
+      // Apply the stored theme before first paint; next-themes only runs
+      // after the bundle loads, which flashes white for dark-mode users.
+      let stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch (_) {}
+      const dark =
+        stored === 'dark' ||
+        (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      if (window.openSlideDesktop) {
+        document.documentElement.dataset.shell = 'desktop';
+        if (window.openSlideDesktop.translucent) document.documentElement.dataset.translucent = '';
+      }
+    </script>
+    <script type="module" crossorigin src="/starship-thermal-protection/v2/assets/index-CaXH4jpG.js"></script>
+    <link rel="stylesheet" crossorigin href="/starship-thermal-protection/v2/assets/index-XGnWzY1N.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
